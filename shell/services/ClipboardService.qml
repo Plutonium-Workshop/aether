@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.core
+import "../core"
 import "../core/lib/Clipboard.js" as ClipboardLib
 
 // Clipboard history through cliphist + wl-clipboard. Content is never logged.

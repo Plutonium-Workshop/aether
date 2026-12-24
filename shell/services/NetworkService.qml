@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Networking
-import qs.core
+import "../core"
 
 // NetworkManager state via native Quickshell networking. Passphrases are passed
 // straight to NetworkManager and never stored, logged, or put in Aether config.

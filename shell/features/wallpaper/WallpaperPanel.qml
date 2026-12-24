@@ -1,7 +1,7 @@
 import QtQuick
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Local wallpaper gallery. Sources: bundled assets, ~/Pictures, ~/Wallpapers,
 // and ~/.config/aether/wallpapers (max depth 2). No remote fetching.

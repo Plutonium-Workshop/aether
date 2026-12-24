@@ -12,6 +12,8 @@ aether/
 ├── .gitignore
 ├── .gitattributes                   # LF for scripts/QML/JS/docs
 ├── .editorconfig
+├── .github/
+│   └── assets/                      # README artwork (hero, details, palette, mark); not installed
 ├── docs/
 │   ├── architecture.md
 │   ├── design-system.md
@@ -153,7 +155,7 @@ User theme overrides live only at `${XDG_CONFIG_HOME:-~/.config}/aether/themes/`
 - Singletons: `pragma Singleton`; root component type follows Quickshell 0.3.2 conventions; register explicitly where required.
 - JavaScript modules: camelCase filenames, pure functions, no side effects at import time.
 - IDs and properties: camelCase. Signals describe what happened in past tense (`valueMoved`, `authenticationFailed`).
-- Imports: Quickshell root-relative imports for modules (`import qs.core...`) where supported; relative imports only within the same feature. Never use deprecated `root:` imports.
+- Imports: relative directory imports inside the config root (`import "core"` from the root, `import "../core"` one level down, `import "../../services"` two levels down). Do not use Quickshell `qs.*` root-relative imports: Quickshell 0.3.2 misresolves their singletons under Qt 6.12. Never use deprecated `root:` imports or leave the config root.
 - Assets: lowercase kebab-case (`lock-battery.svg`). Icon names match the icon token map.
 - User-facing strings are plain text in components for v1. No translation framework is introduced until needed; avoid concatenated sentence fragments that would block future localization.
 - C++ is not planned. If a future feature truly needs C++, add a documented ADR first; do not introduce a build step now.

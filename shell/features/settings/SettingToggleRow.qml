@@ -1,6 +1,6 @@
 import QtQuick
-import qs.core
-import qs.ui
+import "../../core"
+import "../../ui"
 
 // Settings row: title/description on the left, Toggle on the right.
 Item {

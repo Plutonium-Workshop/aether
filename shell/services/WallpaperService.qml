@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.core
+import "../core"
 import "../core/lib/Palette.js" as PaletteLib
 
 // Wallpaper selection, palette caching and dynamic accent derivation.

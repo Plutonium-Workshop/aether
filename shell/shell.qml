@@ -1,9 +1,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.core
-import qs.services
-import qs.ui
+import "core"
+import "services"
+import "ui"
 import "features/background"
 import "features/bar"
 import "features/overlay"

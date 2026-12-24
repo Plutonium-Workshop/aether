@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import qs.core
+import "../core"
 
 // 36 px icon button with hover, pressed, selected, focus and disabled states.
 Item {

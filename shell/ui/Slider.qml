@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // 36 px hit area with a 4 px track and 14 px thumb. Emits moved(value) while
 // dragging and committed(value) on release; the parent owns the real backend.

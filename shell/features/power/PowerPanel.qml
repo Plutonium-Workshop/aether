@@ -1,7 +1,7 @@
 import QtQuick
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Power menu with UPower summary, power profiles, and confirmed session actions.
 Item {

@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" fill="none">
+  <title>Aether — a quiet night instrument for your desktop</title>
+  <desc>Concept illustration for the Aether desktop shell. A vector wordmark sits beside a dark lock screen with a clock, dot-matrix seconds, an inline password field, and three floating bar islands over an aurora wallpaper.</desc>
+
+  <defs>
+    <clipPath id="canvasClip">
+      <rect width="1600" height="820" rx="28"/>
+    </clipPath>
+    <clipPath id="panelClip">
+      <rect x="896" y="92" width="576" height="640" rx="22"/>
+    </clipPath>
+
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1600" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C1118"/>
+      <stop offset="0.48" stop-color="#0A0D12"/>
+      <stop offset="1" stop-color="#07080A"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientTransform="translate(250 150) rotate(35) scale(760 560)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#23364D" stop-opacity="0.62"/>
+      <stop offset="0.55" stop-color="#17283A" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#0A0D12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWarm" cx="0" cy="0" r="1" gradientTransform="translate(130 790) rotate(-20) scale(520 380)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B2117" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#0A0D12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPanel" cx="0" cy="0" r="1" gradientTransform="translate(1190 420) rotate(90) scale(380 330)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4E82BC" stop-opacity="0.46"/>
+      <stop offset="0.55" stop-color="#27415F" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0A0D12" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="wordGrad" x1="112" y1="226" x2="690" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAF7F1"/>
+      <stop offset="0.62" stop-color="#F2EFE9"/>
+      <stop offset="1" stop-color="#D7E3F2"/>
+    </linearGradient>
+
+    <linearGradient id="outerRibbon" x1="1560" y1="40" x2="1010" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E4EEFC" stop-opacity="0.38"/>
+      <stop offset="0.4" stop-color="#A8CEFF" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#A8CEFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="orbitStroke" x1="780" y1="120" x2="1560" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A8CEFF" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#A8CEFF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#A8CEFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ruleFade" x1="112" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A8CEFF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#262C35" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <linearGradient id="panelBg" x1="930" y1="100" x2="1440" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A2E45"/>
+      <stop offset="0.42" stop-color="#101C2B"/>
+      <stop offset="1" stop-color="#0A0E13"/>
+    </linearGradient>
+    <radialGradient id="panelHalo" cx="0" cy="0" r="1" gradientTransform="translate(1402 160) rotate(130) scale(360 320)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6EA4D9" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#356089" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0B1118" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbonA" x1="1470" y1="80" x2="1090" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6F2EA" stop-opacity="0.92"/>
+      <stop offset="0.32" stop-color="#D6E7FF" stop-opacity="0.7"/>
+      <stop offset="0.72" stop-color="#A8CEFF" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#A8CEFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="1530" y1="300" x2="1290" y2="770" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D6E7FF" stop-opacity="0.58"/>
+      <stop offset="0.55" stop-color="#A8CEFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#A8CEFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonLine" x1="1500" y1="120" x2="1120" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F2EC" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#D6E7FF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#A8CEFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="veilLeft" x1="896" y1="412" x2="1472" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#08090B" stop-opacity="0.85"/>
+      <stop offset="0.42" stop-color="#08090B" stop-opacity="0.62"/>
+      <stop offset="0.68" stop-color="#08090B" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#08090B" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="veilTop" x1="1184" y1="92" x2="1184" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#08090B" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#08090B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="veilBottom" x1="1184" y1="540" x2="1184" y2="732" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#08090B" stop-opacity="0"/>
+      <stop offset="1" stop-color="#08090B" stop-opacity="0.66"/>
+    </linearGradient>
+
+    <pattern id="bgDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#F2EFE9" fill-opacity="0.16"/>
+    </pattern>
+    <linearGradient id="dotsFade" x1="660" y1="0" x2="1520" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0.5" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="dotsMask" maskUnits="userSpaceOnUse" x="660" y="0" width="940" height="820">
+      <rect x="660" y="0" width="940" height="820" fill="url(#dotsFade)"/>
+    </mask>
+
+    <filter id="blur14" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blur24" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="blur1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#canvasClip)">
+    <rect width="1600" height="820" fill="url(#bgGrad)"/>
+    <rect width="1600" height="820" fill="url(#glowLeft)"/>
+    <rect width="1600" height="820" fill="url(#glowWarm)"/>
+
+    <!-- Outer atmosphere -->
+    <g opacity="0.85">
+      <path d="M1580 20 C1490 196 1400 272 1350 430 C1302 582 1200 716 1010 820 L1150 840 C1310 730 1416 626 1466 464 C1516 302 1580 214 1630 146 Z" fill="url(#outerRibbon)" filter="url(#blur24)" opacity="0.8"/>
+      <circle cx="1200" cy="430" r="390" stroke="url(#orbitStroke)" stroke-width="1.4"/>
+      <circle cx="1200" cy="430" r="490" stroke="url(#orbitStroke)" stroke-width="1.2" opacity="0.8"/>
+      <circle cx="1200" cy="430" r="590" stroke="url(#orbitStroke)" stroke-width="1" opacity="0.55"/>
+    </g>
+    <rect x="660" y="0" width="940" height="820" fill="url(#bgDots)" mask="url(#dotsMask)" opacity="0.8"/>
+
+    <g fill="#E4EEFC">
+      <circle cx="778" cy="196" r="1.4" opacity="0.35"/>
+      <circle cx="842" cy="118" r="1.1" opacity="0.28"/>
+      <circle cx="760" cy="568" r="1.2" opacity="0.28"/>
+      <circle cx="1540" cy="96" r="1.5" opacity="0.4"/>
+      <circle cx="1532" cy="602" r="1.3" opacity="0.3"/>
+      <circle cx="820" cy="704" r="1.1" opacity="0.24"/>
+      <circle cx="1510" cy="764" r="1.6" opacity="0.28"/>
+      <circle cx="750" cy="350" r="1" opacity="0.22"/>
+    </g>
+
+    <!-- Left: mark, wordmark, copy -->
+    <g>
+      <path d="M122 106 L141 143 H103 Z" stroke="#F5F2EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="122" cy="132" r="2.6" fill="#A8CEFF"/>
+      <circle cx="111.5" cy="143" r="1.8" fill="#F5F2EC"/>
+      <circle cx="132.5" cy="143" r="1.8" fill="#F5F2EC"/>
+      <text x="160" y="137" fill="#99A3B1" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15.5" letter-spacing="2.2">ARCH LINUX  /  DESKTOP SHELL</text>
+
+      <!-- Custom-drawn AETHER wordmark -->
+      <g stroke="url(#wordGrad)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M112 338 L151 226 L190 338"/>
+        <path d="M129 292 H173"/>
+        <path d="M284 226 H220 V338 H284"/>
+        <path d="M220 282 H277"/>
+        <path d="M314 226 H386"/>
+        <path d="M350 226 V338"/>
+        <path d="M416 226 V338"/>
+        <path d="M494 226 V338"/>
+        <path d="M416 282 H494"/>
+        <path d="M588 226 H524 V338 H588"/>
+        <path d="M524 282 H581"/>
+        <path d="M618 338 V226 H650 C672 226 686 238 686 256 C686 274 672 286 650 286 H618"/>
+        <path d="M652 286 L690 338"/>
+      </g>
+
+      <rect x="112" y="367" width="46" height="3" rx="1.5" fill="#A8CEFF"/>
+      <text x="112" y="428" fill="#F2EFE9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="400" letter-spacing="-0.2">Your desktop. Your atmosphere.</text>
+      <text x="112" y="482" fill="#AEB7C4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400">A calm, dark desktop shell for Arch Linux.</text>
+      <text x="112" y="512" fill="#AEB7C4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400">Built on Hyprland 0.57 and Quickshell 0.3.2.</text>
+
+      <rect x="112" y="552" width="608" height="1" fill="url(#ruleFade)"/>
+
+      <g font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" letter-spacing="1.5" fill="#8E959F">
+        <circle cx="114" cy="590" r="2.6" fill="#A8CEFF"/>
+        <text x="128" y="596">HYPRLAND 0.57</text>
+        <circle cx="318" cy="590" r="2.6" fill="#A8CEFF"/>
+        <text x="332" y="596">QUICKSHELL 0.3.2</text>
+        <circle cx="558" cy="590" r="2.6" fill="#A8CEFF"/>
+        <text x="572" y="596">QT 6 / QML</text>
+      </g>
+
+      <g>
+        <rect x="112" y="752" width="20" height="20" rx="6" fill="#08090B" stroke="#2C3440"/>
+        <rect x="140" y="752" width="20" height="20" rx="6" fill="#15191F" stroke="#2C3440"/>
+        <rect x="168" y="752" width="20" height="20" rx="6" fill="#1C2129" stroke="#2C3440"/>
+        <rect x="196" y="752" width="20" height="20" rx="6" fill="#F2EFE9"/>
+        <rect x="224" y="752" width="20" height="20" rx="6" fill="#A8CEFF"/>
+        <text x="262" y="769" fill="#8E959F" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" letter-spacing="1.7">MIDNIGHT THEME  /  FROST ACCENT</text>
+      </g>
+    </g>
+
+    <!-- Right: lock screen illustration -->
+    <g>
+      <rect x="906" y="102" width="576" height="640" rx="24" fill="#020304" opacity="0.6" filter="url(#blur24)"/>
+      <rect x="914" y="110" width="576" height="640" rx="24" stroke="#A8CEFF" stroke-opacity="0.14" stroke-width="1.2"/>
+      <ellipse cx="1184" cy="412" rx="370" ry="310" fill="url(#glowPanel)"/>
+
+      <rect x="896" y="92" width="576" height="640" rx="22" fill="#0A0E13"/>
+      <g clip-path="url(#panelClip)">
+        <rect x="896" y="92" width="576" height="640" fill="url(#panelBg)"/>
+        <rect x="896" y="92" width="576" height="640" fill="url(#panelHalo)"/>
+
+        <!-- Aurora wallpaper -->
+        <path d="M1484 58 C1426 190 1338 254 1292 388 C1244 528 1162 642 1036 752 L1140 768 C1242 668 1310 596 1358 458 C1408 314 1474 238 1532 148 Z" fill="url(#ribbonA)" filter="url(#blur14)"/>
+        <path d="M1524 236 C1452 358 1398 456 1366 660 C1354 728 1334 764 1308 788 L1424 792 C1452 694 1466 592 1502 488 C1528 410 1554 346 1584 292 Z" fill="url(#ribbonB)" filter="url(#blur24)" opacity="0.78"/>
+        <path d="M1508 112 C1438 250 1356 324 1312 472 C1276 592 1198 678 1094 752" stroke="url(#ribbonLine)" stroke-width="2.2" stroke-linecap="round" opacity="0.5" filter="url(#blur1)"/>
+
+        <g fill="#E4EEFC">
+          <circle cx="1412" cy="206" r="1.5" opacity="0.46"/>
+          <circle cx="1364" cy="286" r="1.1" opacity="0.32"/>
+          <circle cx="1440" cy="420" r="1.3" opacity="0.34"/>
+          <circle cx="1296" cy="578" r="1" opacity="0.28"/>
+          <circle cx="1424" cy="622" r="1.5" opacity="0.4"/>
+          <circle cx="1372" cy="526" r="0.9" opacity="0.3"/>
+          <circle cx="1456" cy="170" r="1" opacity="0.36"/>
+          <circle cx="1262" cy="650" r="1.1" opacity="0.26"/>
+        </g>
+
+        <!-- Reading veils -->
+        <rect x="896" y="92" width="576" height="640" fill="url(#veilLeft)"/>
+        <rect x="896" y="92" width="576" height="100" fill="url(#veilTop)"/>
+        <rect x="896" y="540" width="576" height="192" fill="url(#veilBottom)"/>
+
+        <!-- Instrument islands -->
+        <g>
+          <rect x="924" y="116" width="110" height="36" rx="10" fill="#15191F" fill-opacity="0.88" stroke="#F2EFE9" stroke-opacity="0.09" stroke-width="1.2"/>
+          <circle cx="943" cy="134" r="2.3" fill="#F2EFE9" fill-opacity="0.34"/>
+          <circle cx="959" cy="134" r="2.3" fill="#F2EFE9" fill-opacity="0.34"/>
+          <rect x="970" y="124" width="24" height="20" rx="6" fill="#23364D" stroke="#A8CEFF" stroke-opacity="0.36" stroke-width="1"/>
+          <text x="982" y="138" text-anchor="middle" fill="#D6E7FF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12.5" font-weight="500">2</text>
+          <circle cx="1007" cy="134" r="2.3" fill="#F2EFE9" fill-opacity="0.34"/>
+          <circle cx="1023" cy="134" r="2.3" fill="#F2EFE9" fill-opacity="0.34"/>
+
+          <rect x="1106" y="116" width="146" height="36" rx="10" fill="#15191F" fill-opacity="0.88" stroke="#F2EFE9" stroke-opacity="0.09" stroke-width="1.2"/>
+          <text x="1179" y="139" text-anchor="middle" fill="#D2D5DA" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" letter-spacing="0.5">22:41 · WED 23</text>
+
+          <rect x="1336" y="116" width="108" height="36" rx="10" fill="#15191F" fill-opacity="0.88" stroke="#F2EFE9" stroke-opacity="0.09" stroke-width="1.2"/>
+          <g stroke="#C2C6CC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="1362" cy="142" r="1.5" fill="#C2C6CC" stroke="none"/>
+            <path d="M1357 136.8 C1360 134.2 1364 134.2 1367 136.8"/>
+            <path d="M1353.4 133 C1358.4 128.4 1365.6 128.4 1370.6 133"/>
+            <path d="M1349.8 129.2 C1356.6 122.8 1367.4 122.8 1374.2 129.2"/>
+            <path d="M1382 131.5 H1385.5 L1390.5 127.5 V140.5 L1385.5 136.5 H1382 Z" fill="none"/>
+            <path d="M1393.5 131 C1396 133 1396 135 1393.5 137"/>
+            <rect x="1408" y="128.5" width="19" height="11" rx="3" fill="none"/>
+            <rect x="1411" y="131.5" width="9" height="5" rx="1.2" fill="#C2C6CC" stroke="none"/>
+            <path d="M1428.5 132 V136" stroke-width="2"/>
+          </g>
+        </g>
+
+        <!-- Lock clock and date -->
+        <text x="950" y="250" fill="#D2D5DA" fill-opacity="0.78" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" letter-spacing="2">WEDNESDAY, 23 DECEMBER</text>
+        <text x="944" y="386" fill="#F5F2EC" font-family="'Segoe UI Variable Display', 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="132" font-weight="300" letter-spacing="-4" textLength="292" lengthAdjust="spacingAndGlyphs">22:41</text>
+
+        <!-- Dot-matrix seconds: :08 -->
+        <g fill="#A8CEFF">
+          <circle cx="1260" cy="342.8" r="2.2" fill="#D2D5DA" fill-opacity="0.6"/>
+          <circle cx="1260" cy="359.6" r="2.2" fill="#D2D5DA" fill-opacity="0.6"/>
+          <!-- 0 -->
+          <circle cx="1286.4" cy="326" r="2.45"/><circle cx="1294.8" cy="326" r="2.45"/>
+          <circle cx="1278" cy="334.4" r="2.45"/><circle cx="1303.2" cy="334.4" r="2.45"/>
+          <circle cx="1278" cy="342.8" r="2.45"/><circle cx="1303.2" cy="342.8" r="2.45"/>
+          <circle cx="1278" cy="351.2" r="2.45"/><circle cx="1303.2" cy="351.2" r="2.45"/>
+          <circle cx="1278" cy="359.6" r="2.45"/><circle cx="1303.2" cy="359.6" r="2.45"/>
+          <circle cx="1278" cy="368" r="2.45"/><circle cx="1303.2" cy="368" r="2.45"/>
+          <circle cx="1286.4" cy="376.4" r="2.45"/><circle cx="1294.8" cy="376.4" r="2.45"/>
+          <!-- 8 -->
+          <circle cx="1323.4" cy="326" r="2.45"/><circle cx="1331.8" cy="326" r="2.45"/>
+          <circle cx="1315" cy="334.4" r="2.45"/><circle cx="1340.2" cy="334.4" r="2.45"/>
+          <circle cx="1315" cy="342.8" r="2.45"/><circle cx="1340.2" cy="342.8" r="2.45"/>
+          <circle cx="1323.4" cy="351.2" r="2.45"/><circle cx="1331.8" cy="351.2" r="2.45"/>
+          <circle cx="1315" cy="359.6" r="2.45"/><circle cx="1340.2" cy="359.6" r="2.45"/>
+          <circle cx="1315" cy="368" r="2.45"/><circle cx="1340.2" cy="368" r="2.45"/>
+          <circle cx="1323.4" cy="376.4" r="2.45"/><circle cx="1331.8" cy="376.4" r="2.45"/>
+        </g>
+
+        <!-- Inline auth field -->
+        <rect x="948" y="438" width="330" height="46" rx="10" fill="#08090B" fill-opacity="0.58" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+        <g stroke="#C2C6CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M966 457.5 V453.8 A5 5 0 0 1 976 453.8 V457.5"/>
+          <rect x="963.5" y="457.5" width="15" height="10.5" rx="2.8"/>
+        </g>
+        <text x="993" y="467" fill="#8E959F" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16.5">Password</text>
+        <path d="M1072 451 V471" stroke="#A8CEFF" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Footer details inside the lock screen -->
+        <g opacity="0.82">
+          <rect x="948" y="664" width="22" height="12" rx="3" stroke="#D2D5DA" stroke-width="1.5"/>
+          <rect x="950.8" y="666.8" width="14" height="6.4" rx="1.5" fill="#D2D5DA" fill-opacity="0.8"/>
+          <path d="M972 667.5 V672.5" stroke="#D2D5DA" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <text x="986" y="675" fill="#D2D5DA" fill-opacity="0.8" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14">82%  ·  4h 12m left</text>
+        <text x="1444" y="675" text-anchor="end" fill="#F5F2EC" fill-opacity="0.55" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" letter-spacing="2.2">AETHER</text>
+      </g>
+      <rect x="896" y="92" width="576" height="640" rx="22" stroke="#F2EFE9" stroke-opacity="0.15" stroke-width="1.4"/>
+      <path d="M918 92 H1450" stroke="#F2EFE9" stroke-opacity="0.12" stroke-width="1" stroke-linecap="round"/>
+
+      <text x="896" y="770" fill="#7C8694" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" letter-spacing="1.5">CONCEPT ILLUSTRATION  /  MIDNIGHT · FROST</text>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1598.5" height="818.5" rx="27.25" stroke="#F2EFE9" stroke-opacity="0.1" stroke-width="1.5"/>
+</svg>

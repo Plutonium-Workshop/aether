@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // Quiet centered empty/unavailable state with icon, short title and reason.
 Item {

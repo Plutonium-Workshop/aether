@@ -1,9 +1,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Top-right toast host. Shows up to three newest notifications. Auto-hide
 // expires the toast only; the close button also dismisses the notification.

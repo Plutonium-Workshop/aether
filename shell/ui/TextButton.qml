@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // Text button with focus ring. Variants: primary, secondary, ghost, danger.
 Item {

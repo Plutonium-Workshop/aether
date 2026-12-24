@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // 40x24 switch inside a 48x36 hit area. State has a non-color cue (knob position).
 Item {

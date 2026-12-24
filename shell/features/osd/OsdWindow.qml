@@ -1,9 +1,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Bottom-center single-slot OSD. Non-focusable; never takes keyboard focus.
 PanelWindow {

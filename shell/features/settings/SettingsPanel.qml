@@ -1,8 +1,8 @@
 import QtQuick
 import Quickshell.Io
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Settings: 960x680 panel capped at 92vw x 88vh. Live apply through Config.update
 // (atomic write, backup, validation). Left rail becomes a horizontal strip on

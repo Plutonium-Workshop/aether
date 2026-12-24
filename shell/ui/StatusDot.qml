@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // Decorative 8 px status dot. Parents must supply a text/icon cue as well.
 Rectangle {

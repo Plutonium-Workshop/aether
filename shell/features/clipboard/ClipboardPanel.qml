@@ -1,7 +1,7 @@
 import QtQuick
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 import "../../core/lib/Clipboard.js" as ClipboardLib
 
 // Clipboard history through cliphist. Selecting an entry restores it to the

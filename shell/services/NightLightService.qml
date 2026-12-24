@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.core
+import "../core"
 
 // Optional night light through hyprsunset IPC (hyprctl hyprsunset ...).
 // Unavailable when hyprsunset is not installed; no fake warmth is shown.

@@ -1,6 +1,6 @@
 import QtQuick
-import qs.core
-import qs.ui
+import "../../core"
+import "../../ui"
 
 // Settings row: label + value text, optional description, full-width Slider.
 Item {

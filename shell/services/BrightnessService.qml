@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.core
+import "../core"
 
 // Internal backlight via brightnessctl. Read on demand (panel open, after set),
 // never polled. External DDC/CI is deliberately out of scope.

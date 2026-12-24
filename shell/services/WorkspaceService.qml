@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
-import qs.core
+import "../core"
 
 // Hyprland workspace and monitor state. Uses the native Quickshell.Hyprland
 // module; no hyprctl calls or polling.

@@ -31,7 +31,7 @@ Notes:
 
 - Qt 6.12 is the current series and the last series supporting Windows 10 (1809+); Windows 11 is supported.
 - Qt Online Installer requires a Qt Account. Install the Qt 6.12.x **MSVC 2022 64-bit** (or MinGW 64-bit) kit and its bundled QML tools. No full Qt Creator install is required for command-line checks.
-- `qmlformat`, `qmllint`, and `qmlls` parse QML syntax without a Linux runtime, but they **cannot resolve `Quickshell.*` or Quickshell root-relative modules** on Windows. Full type-aware checks happen on Arch after Quickshell generates `.qmlls.ini`.
+- `qmlformat`, `qmllint`, and `qmlls` parse QML syntax without a Linux runtime, but they **cannot resolve `Quickshell.*` modules** on Windows. Full type-aware checks happen on Arch after Quickshell generates `.qmlls.ini`. Aether uses relative directory imports for its own modules because Quickshell 0.3.2's `qs.*` imports misresolve singleton instances under Qt 6.12.
 
 ## 3. Arch Linux runtime dependencies
 

@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Mpris
-import qs.core
+import "../core"
 
 // Active MPRIS player with capability-gated controls. Position is refreshed once
 // per second only while playing and only when the player supports positions.

@@ -1,7 +1,7 @@
 import QtQuick
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // MPRIS media panel. Every transport control is gated by the active player's
 // MPRIS capability flags; unsupported controls are disabled or hidden.

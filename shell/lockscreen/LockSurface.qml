@@ -2,8 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
-import qs.core
-import qs.ui
+import "../core"
+import "../ui"
 import "../core/lib/Layout.js" as LayoutLib
 
 // Full-bleed lock layout for one output. Every surface renders the complete

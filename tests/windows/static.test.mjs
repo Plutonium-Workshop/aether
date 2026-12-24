@@ -25,6 +25,14 @@ function importsOf(text) {
     return text.split(/\r?\n/).filter((l) => /^\s*import\s+/.test(l)).map((l) => l.trim());
 }
 
+function relativeDirectoryImports(text) {
+    return importsOf(text)
+        .map((line) => /^import\s+"([^"]+)"(?:\s+as\s+\w+)?$/.exec(line))
+        .filter(Boolean)
+        .map((m) => m[1])
+        .filter((target) => !/\.(js|qml)$/.test(target));
+}
+
 test("required runtime, config, Hyprland and packaging files exist", () => {
     const required = [
         "shell/shell.qml", "shell/lock.qml", "shell/lockscreen/LockService.qml", "shell/lockscreen/LockSurface.qml",
@@ -69,16 +77,36 @@ test("QML files do not use the invalid dynamic `imports:` property", () => {
     }
 });
 
+test("QML imports use relative directories inside the shell root", () => {
+    const files = walk("shell", ".qml");
+    for (const rel of files) {
+        const text = read(rel);
+        assert.ok(!/^\s*import\s+qs\./m.test(text), `${rel} must not use qs.* imports (singletons misresolve under Qt 6.12)`);
+        for (const imp of importsOf(text)) {
+            const m = /^import\s+"([^"]+)"(?:\s+as\s+\w+)?$/.exec(imp);
+            if (!m || /\.(js|qml)$/.test(m[1])) continue;
+            const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1]));
+            assert.ok(resolved === "shell" || resolved.startsWith("shell/"), `${rel} directory import leaves the shell root: ${imp}`);
+            const abs = path.join(ROOT, resolved);
+            assert.ok(fs.existsSync(abs) && fs.statSync(abs).isDirectory(), `${rel} directory import does not resolve: ${imp}`);
+        }
+    }
+});
+
 test("lockscreen import closure has no main-shell or network backends", () => {
     const files = ["shell/lock.qml", ...walk("shell/lockscreen", ".qml")];
     const forbiddenImports = [
-        /^import\s+qs\.services/, /^import\s+qs\.ui\b.*features/,
+        /^import\s+qs\./,
         /^import\s+Quickshell\.Networking/, /^import\s+Quickshell\.Bluetooth/,
         /^import\s+Quickshell\.Services\.(Mpris|Notifications|Pipewire)/,
         /^import\s+Quickshell\.Hyprland/
     ];
+    const allowedDirs = new Set(["core", "lockscreen", "../core", "../ui"]);
     for (const rel of files) {
         const text = read(rel);
+        for (const dir of relativeDirectoryImports(text)) {
+            assert.ok(allowedDirs.has(dir), `${rel} has forbidden directory import: ${dir}`);
+        }
         for (const imp of importsOf(text)) {
             for (const bad of forbiddenImports) assert.ok(!bad.test(imp), `${rel} has forbidden import: ${imp}`);
             assert.ok(!/features\//.test(imp), `${rel} must not import features: ${imp}`);
@@ -141,24 +169,28 @@ test("saved Wi-Fi tries stored credentials first and UWSM probe uses the desktop
     assert.ok(!/wayland-wm@hyprland\.service/.test(power), "UWSM probe must not use the short compositor unit name");
 });
 
-test("layer boundaries: ui imports no services; services import no ui/features; features import no backend services directly", () => {
+test("layer boundaries: ui imports only core; services import only core; features import no backend services directly", () => {
     for (const rel of walk("shell/ui", ".qml")) {
         const text = read(rel);
-        assert.ok(!/^import\s+qs\.services/m.test(text), `${rel} imports services`);
+        assert.deepEqual(relativeDirectoryImports(text), ["../core"], `${rel} may only import ../core`);
         assert.ok(!/^import\s+Quickshell/m.test(text), `${rel} imports Quickshell`);
     }
     for (const rel of walk("shell/services", ".qml")) {
-        const text = read(rel);
-        assert.ok(!/^import\s+qs\.(ui|features)/m.test(text), `${rel} imports UI/features`);
+        assert.deepEqual(relativeDirectoryImports(read(rel)), ["../core"], `${rel} may only import ../core`);
     }
+    const allowedDirs = new Set(["../../core", "../../ui", "../../services"]);
     const forbiddenFeatureImports = [
         /^import\s+Quickshell\.Services\./, /^import\s+Quickshell\.Networking/,
         /^import\s+Quickshell\.Bluetooth/, /^import\s+Quickshell\.Hyprland/
     ];
     for (const rel of walk("shell/features", ".qml")) {
-        for (const imp of importsOf(read(rel))) {
+        const text = read(rel);
+        for (const dir of relativeDirectoryImports(text)) {
+            assert.ok(allowedDirs.has(dir), `${rel} imports disallowed directory: ${dir}`);
+        }
+        for (const imp of importsOf(text)) {
             for (const bad of forbiddenFeatureImports) assert.ok(!bad.test(imp), `${rel} imports backend directly: ${imp}`);
-            assert.ok(!/^import\s+qs\.features/.test(imp), `${rel} imports another feature: ${imp}`);
+            assert.ok(!/^import\s+qs\./.test(imp), `${rel} uses qs.* import: ${imp}`);
         }
     }
 });
@@ -213,6 +245,9 @@ test("Hyprland config is Lua only and contains no hyprland.conf", () => {
     assert.match(idle, /lock_cmd\s*=\s*\$\{HOME\}\/\.local\/bin\/aether-lock-request/);
     assert.match(idle, /loginctl lock-session/);
     assert.ok(!/^\s*unlock_cmd\s*=\s*\S/m.test(idle), "hypridle must not unlock the session");
+    const appearance = read("hyprland/modules/appearance.lua");
+    assert.match(appearance, /disable_hyprland_logo\s*=\s*true/);
+    assert.match(appearance, /disable_splash_rendering\s*=\s*true/);
 });
 
 test("root install.sh downloads the repository and hands off to the Arch installer", () => {
@@ -269,6 +304,8 @@ test("aether command starts the session or services and guards refusal paths", (
     assert.match(launcher, /systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP/);
     assert.match(launcher, /systemctl --user start aether-lock\.service/);
     assert.match(launcher, /systemctl --user start aether-shell\.service/);
+    assert.match(launcher, /is-active --quiet aether-shell\.service/);
+    assert.match(launcher, /journalctl --user -u aether-shell\.service/);
     assert.match(launcher, /\/usr\/share\/wayland-sessions\/hyprland\.desktop/);
     assert.match(launcher, /exec uwsm start -e -D Hyprland hyprland\.desktop/);
     assert.match(launcher, /uwsm check is-active/);
@@ -276,8 +313,18 @@ test("aether command starts the session or services and guards refusal paths", (
     assert.match(launcher, /Do not run Aether as root/);
 });
 
-test("Hyprland startup starts the polkit agent when the user manager is reachable", () => {
+test("Hyprland startup guards and imports the Wayland environment before starting Aether units", () => {
     const startup = read("hyprland/modules/startup.lua");
+    const unitLine = startup.split(/\r?\n/)
+        .filter((line) => line.trim().startsWith("hl.exec_cmd("))
+        .find((line) => line.includes("aether-shell.service"));
+    assert.ok(unitLine, "startup.lua must start the Aether units with hl.exec_cmd");
+    assert.match(unitLine, /show-environment/);
+    assert.match(unitLine, /grep -q .*\^WAYLAND_DISPLAY=/);
+    const importAt = unitLine.indexOf("import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP");
+    const startAt = unitLine.indexOf("start aether-lock.service aether-shell.service");
+    assert.ok(importAt > 0, "startup.lua must import the Wayland environment when it is missing");
+    assert.ok(startAt > importAt, "startup.lua must import the environment before starting Aether units");
     assert.match(startup, /systemctl --user start hyprpolkitagent\.service/);
     assert.match(startup, /systemctl --user show-environment/);
 });
@@ -299,6 +346,44 @@ test("helper enforces exact true contract and never eval's IPC output", () => {
     assert.match(helper, /notify-send/);
     assert.match(helper, /fail 5/);
     assert.match(helper, /fail 6/);
+});
+
+test("README visual assets exist and are self-contained SVGs", () => {
+    const readme = read("README.md");
+    const assets = [
+        ".github/assets/hero.svg",
+        ".github/assets/details.svg",
+        ".github/assets/palette.svg",
+        ".github/assets/mark.svg"
+    ];
+    for (const asset of assets) {
+        assert.ok(exists(asset), `README asset missing: ${asset}`);
+        assert.ok(readme.includes(asset), `README does not reference ${asset}`);
+        const svg = read(asset);
+        assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*viewBox="0 0 \d+ \d+"/);
+        assert.ok(!/<script\b/i.test(svg), `${asset} must not contain scripts`);
+        assert.ok(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(svg), `${asset} must not load external URLs`);
+        assert.ok(!/href="(?!#)/.test(svg), `${asset} must not reference other files`);
+        assert.ok(!/xlink:href\s*=/.test(svg), `${asset} must not use xlink:href`);
+        assert.ok(!/url\(\s*['"]?\/\//.test(svg), `${asset} must not load remote resources`);
+        assert.ok(svg.endsWith("\n"), `${asset} must end with a newline`);
+    }
+
+    const palette = read(".github/assets/palette.svg");
+    const theme = JSON.parse(read("themes/default/theme.json"));
+    const frostMatch = /FROST\s*=\s*\{\s*primary:\s*"(#[0-9A-Fa-f]{6})"/.exec(read("shell/core/lib/Palette.js"));
+    assert.ok(frostMatch, "Frost accent not found in Palette.js");
+    const expectedHexes = [
+        ...Object.values(theme.surfaces),
+        theme.text.primary,
+        theme.text.secondary,
+        theme.text.muted,
+        theme.status.signal,
+        frostMatch[1]
+    ];
+    for (const hex of expectedHexes) {
+        assert.ok(palette.toLowerCase().includes(hex.toLowerCase()), `palette.svg missing theme color ${hex}`);
+    }
 });
 
 test("documents: local Markdown links resolve", () => {

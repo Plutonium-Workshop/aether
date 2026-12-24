@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
-import qs.core
+import "../core"
 
 // UPower battery + power profiles and real session/system power actions.
 // Logout is enabled only when a UWSM-managed session is verified.

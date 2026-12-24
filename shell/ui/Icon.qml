@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import qs.core
+import "../core"
 
 // Single-color glyph tinted by the color property.
 // Missing icons render nothing rather than a broken image.

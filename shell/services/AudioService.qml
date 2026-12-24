@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
-import qs.core
+import "../core"
 
 // PipeWire audio state via native Quickshell modules. Audio properties are
 // bound with PwObjectTracker; no wpctl/pactl processes are spawned.

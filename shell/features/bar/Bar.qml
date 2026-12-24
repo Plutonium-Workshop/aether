@@ -2,9 +2,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Top bar: three floating islands per output. Left workspaces, center clock,
 // right status cluster. No taskbar, Start menu, or window list.

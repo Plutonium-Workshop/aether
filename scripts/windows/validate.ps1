@@ -38,6 +38,18 @@ foreach ($json in $jsonFiles) {
     Write-Host ("PASS: JSON parses: " + $json) -ForegroundColor Green
 }
 
+$svgFiles = @(Get-ChildItem -LiteralPath (Join-Path $RepoRoot ".github\assets") -Filter "*.svg" -File -ErrorAction SilentlyContinue)
+if ($svgFiles.Count -eq 0) { Fail "No SVG files matched .github\assets\*.svg" }
+foreach ($svg in $svgFiles) {
+    try {
+        $raw = Get-Content -LiteralPath $svg.FullName -Raw -Encoding UTF8
+        [void][xml]$raw
+    } catch {
+        Fail ("Invalid SVG in .github\assets\" + $svg.Name + ": " + $_.Exception.Message)
+    }
+    Write-Host ("PASS: SVG parses: .github\assets\" + $svg.Name) -ForegroundColor Green
+}
+
 if (-not $SkipNodeTests) {
     $node = Get-Command node -ErrorAction SilentlyContinue
     if (-not $node) { Fail "Node.js is required for the Windows logic/static tests. Install Node 20+ or pass -SkipNodeTests." }

@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // Text input with placeholder, error border and focus ring.
 // Password echo is controlled by the caller through `secure` or `echoMode`.

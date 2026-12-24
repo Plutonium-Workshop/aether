@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pam
-import qs.core
+import "../core"
 import "../core/lib/PamMachine.js" as PamMachine
 
 // Shared lock state for every WlSessionLockSurface. One draft, one PAM

@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // Section label or heading. "meta" is the short uppercase JetBrains Mono label.
 Item {

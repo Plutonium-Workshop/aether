@@ -1,7 +1,7 @@
 import QtQuick
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Control center: real PipeWire audio, NetworkManager Wi-Fi, BlueZ Bluetooth,
 // UPower battery, power profiles, brightness, night light and notification modes.

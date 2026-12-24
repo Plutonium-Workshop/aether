@@ -23,6 +23,83 @@ qs ipc --any-display -p "$HOME/.config/quickshell/aether/lock.qml" call lock req
 
 Expected output: exactly `true`. Read the service logs for QML or compositor errors. Logs must never contain passwords; if you see credential material in a log, report it as a security bug.
 
+### 1.1 Hyprland starts, but no Aether bar or background appears
+
+Hyprland's quote at the bottom is its own splash screen. It stays visible until a full-screen layer covers the screen, so it does not prove that Aether started or failed.
+
+If the screen is stuck, switch to a text console with `Ctrl+Alt+F2`, log in as your desktop user, and run these commands there. Do not run them as root. Check the user units first.
+
+**ARCH LINUX TERMINAL**
+
+```bash
+systemctl --user status aether-shell.service aether-lock.service --no-pager -l
+journalctl --user -u aether-shell.service -b --no-pager -n 80
+journalctl --user -u aether-lock.service -b --no-pager -n 80
+pgrep -af -- '--no-duplicate'
+```
+
+- `Condition: ... ConditionEnvironment=WAYLAND_DISPLAY was not met`: the user manager has no Wayland display for that unit. Start Aether from inside Hyprland with `aether`, or import the variables from a TTY with the commands below.
+- `Active: failed` or `activating (auto-restart)`: Quickshell failed at startup. The first error lines in the journal name the QML file, line, and cause.
+- `Active: active (running)` with no visible bar: the process is running but its layer surfaces are missing or invisible. Search the journal for `TypeError`, `Unable to assign [undefined]`, or `Configuration Error`. If errors mention `Theme`, `Config`, or another Aether singleton, check the installed runtime imports with the command below.
+- `Unit aether-shell.service could not be found`: the installer did not finish installing the user units. Re-run the installer.
+
+Check whether the installed runtime still uses the old `qs.*` imports:
+
+**ARCH LINUX TERMINAL**
+
+```bash
+grep -Rn '^import qs\.' "$HOME/.config/quickshell/aether" | head
+```
+
+Matches mean the installed runtime predates the relative-import fix in this repository; back up your config and reinstall from updated source. No matches mean the import fix is installed; report the first journal error.
+
+Check that Hyprland loaded the Aether Lua modules and what layer surfaces exist. From a TTY logged in as the same user:
+
+**ARCH LINUX TERMINAL**
+
+```bash
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+export HYPRLAND_INSTANCE_SIGNATURE="$(ls "$XDG_RUNTIME_DIR/hypr" | head -n 1)"
+hyprctl configerrors
+hyprctl layers
+```
+
+If more than one signature is listed, use the directory for the running session. A clean Lua load prints nothing for `hyprctl configerrors`; any error names the Lua file and line. Look for the namespaces `aether-background` and `aether-bar` in `hyprctl layers`; `aether-osd` appears only while an on-screen display is active. If the background and bar namespaces are missing, the shell is not creating its layer surfaces; if they are present but invisible, look for QML binding errors in the journal.
+
+If a unit was skipped because `WAYLAND_DISPLAY` was missing, derive the running session's environment from the runtime directory and start the units again:
+
+**ARCH LINUX TERMINAL**
+
+```bash
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+export WAYLAND_DISPLAY="$(basename "$(find "$XDG_RUNTIME_DIR" -maxdepth 1 -name 'wayland-*' ! -name '*.lock' | head -n 1)")"
+export HYPRLAND_INSTANCE_SIGNATURE="$(ls "$XDG_RUNTIME_DIR/hypr" | head -n 1)"
+export XDG_CURRENT_DESKTOP=Hyprland
+systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP
+systemctl --user restart aether-shell.service
+systemctl --user status aether-shell.service --no-pager -l
+```
+
+If more than one Wayland socket exists, set `WAYLAND_DISPLAY` to the socket used by the running Hyprland session. To see Quickshell's QML errors directly in the terminal, stop the shell unit and run the main entry in the foreground with the same exports:
+
+**ARCH LINUX TERMINAL**
+
+```bash
+systemctl --user stop aether-shell.service
+qs --no-duplicate -c aether
+```
+
+Press `Ctrl+C` to stop it, then run `systemctl --user start aether-shell.service`. Do not stop `aether-lock.service` while the screen is locked. Version and path checks:
+
+**ARCH LINUX TERMINAL**
+
+```bash
+qs --version
+pacman -Q quickshell qt6-declarative qt6-base hyprland
+ls -l "$HOME/.config/quickshell/aether/shell.qml" "$HOME/.config/quickshell/aether/lock.qml"
+systemctl --user cat aether-shell.service
+```
+
 ## 2. The screen is locked and I cannot unlock
 
 The locker is fail-closed by design: if the locker process dies while locked, the compositor keeps the session covered and does not reveal the desktop. Do not kill the locker to try to get back in.
@@ -113,6 +190,7 @@ hyprctl configerrors
 - Confirm `~/.config/hypr/hyprland.lua` contains `require("aether.appearance")`, `require("aether.binds")`, `require("aether.rules")`, and `require("aether.startup")`.
 - Confirm the files exist in `~/.config/hypr/aether/`.
 - After changing Lua files, reload Hyprland or log out and back in. The installer backs up an existing `hyprland.lua` before appending requires.
+- Hyprland's quote at the bottom is its splash screen. Aether sets `misc.disable_splash_rendering = true` in `appearance.lua`; Hyprland applies it on the next start or monitor reload. Seeing the quote alone does not mean the Lua files failed to load. If no Aether bar appears, see section 1.1.
 
 Global shortcuts only work when the shell is running and registered them: `launcher` (Super+Space), `overview` (Super+Tab), `clipboard` (Super+V), plus the optional control center, notifications, media, calendar, power, settings and brightness shortcuts in `aether/binds.lua`.
 
@@ -125,7 +203,7 @@ systemctl --user status aether-shell.service --no-pager
 journalctl --user -u aether-shell.service -b --no-pager -n 120
 ```
 
-- `ConditionEnvironment=WAYLAND_DISPLAY` can skip the unit if the user manager does not know the Wayland display. Start the units from the Hyprland session (`startup.lua` does this), run `aether` inside Hyprland (it imports the Wayland variables), or use `aether` from a TTY for a UWSM session.
+- `ConditionEnvironment=WAYLAND_DISPLAY` can skip the unit if the user manager does not know the Wayland display. `startup.lua` imports the Wayland variables before starting the Aether units when `WAYLAND_DISPLAY` is missing, and `aether` inside Hyprland imports them too. If a unit is still skipped, follow section 1.1.
 - Missing runtime files or a QML import error appear in the journal. Reinstall after confirming `~/.config/quickshell/aether/shell.qml` exists.
 - One shell instance per user is expected; `--no-duplicate` makes a second copy exit rather than fight over services and global shortcuts.
 - A broken config file does not prevent startup. Look for "Aether config:" warnings and check the Settings notice or `~/.config/aether/config.json`.

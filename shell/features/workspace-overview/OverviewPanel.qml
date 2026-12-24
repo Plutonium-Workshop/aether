@@ -1,7 +1,7 @@
 import QtQuick
-import qs.core
-import qs.ui
-import qs.services
+import "../../core"
+import "../../ui"
+import "../../services"
 
 // Workspace overview: real Hyprland workspaces as numbered tiles. Live window
 // previews are deliberately deferred; no fake window thumbnails are drawn.

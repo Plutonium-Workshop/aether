@@ -1,6 +1,6 @@
 pragma Singleton
 import QtQuick
-import qs.core
+import "../core"
 
 // Single-slot OSD state. New events replace the current OSD instead of stacking.
 Singleton {

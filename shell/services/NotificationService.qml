@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
-import qs.core
+import "../core"
 
 // Freedesktop notification server. Bodies stay in memory only; the lock screen
 // never shows notification content. Toasts are separate from the tracked rail.

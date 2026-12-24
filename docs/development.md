@@ -159,7 +159,7 @@ qmlformat -i .\shell\ui\Surface.qml
 qmllint .\shell\ui\Icon.qml
 ```
 
-If the file imports `Quickshell.*` or `qs.*`, expect unresolved import diagnostics on Windows. Do not suppress them with edits that weaken the Linux config; run those files through Linux `qmllint` after Quickshell generates `.qmlls.ini`.
+If the file imports `Quickshell.*` (directly or through Aether's `core`, `ui`, or `services` directories), expect unresolved import diagnostics on Windows. Do not suppress them with edits that weaken the Linux config; run those files through Linux `qmllint` after Quickshell generates `.qmlls.ini`.
 
 **JSON validity**:
 

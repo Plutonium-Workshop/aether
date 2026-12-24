@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // 4 px determinate progress line, used for playback, volume and OSD.
 Item {

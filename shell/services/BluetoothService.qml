@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
-import qs.core
+import "../core"
 
 // BlueZ state via native Quickshell Bluetooth. Battery values are 0..1.
 Singleton {

@@ -49,7 +49,9 @@ $required = @(
     "scripts\linux\aether", "scripts\linux\aether-lock-request", "scripts\linux\aether-lock.pam",
     "scripts\windows\validate.ps1", "scripts\windows\check-structure.ps1", "scripts\windows\preview.ps1",
     "tools\preview\Preview.qml",
-    "README.md", "docs\architecture.md", "docs\design-system.md", "docs\lockscreen.md",
+    "README.md", ".github\assets\hero.svg", ".github\assets\details.svg",
+    ".github\assets\palette.svg", ".github\assets\mark.svg",
+    "docs\architecture.md", "docs\design-system.md", "docs\lockscreen.md",
     "docs\dependencies.md", "docs\development.md", "docs\project-structure.md", "docs\roadmap.md",
     "docs\feature-matrix.md", "docs\qa-checklist.md", "docs\installation.md",
     "docs\configuration.md", "docs\troubleshooting.md"
@@ -170,7 +172,7 @@ foreach ($doc in @("installation.md", "configuration.md", "troubleshooting.md"))
 # 9. LF line endings in source/runtime text files
 $lfPatterns = @("install.sh", "shell\*.qml", "shell\*\*.qml", "shell\*\*\*.qml", "hyprland\*.lua", "hyprland\modules\*.lua",
     "systemd\user\*.service", "scripts\linux\*", "docs\*.md", "tests\windows\*.mjs", "config\defaults\*.json",
-    "config\schema\*.json", "README.md")
+    "config\schema\*.json", "README.md", ".github\assets\*.svg")
 $seen = @{}
 foreach ($pattern in $lfPatterns) {
     foreach ($file in (Get-ChildItem -Path (Join-Path $RepoRoot $pattern) -File -ErrorAction SilentlyContinue)) {

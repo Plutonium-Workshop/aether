@@ -1,8 +1,8 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.core
-import qs.services
+import "../../core"
+import "../../services"
 
 // Single overlay layer surface on the focused output. Holds one panel at a
 // time through a Loader; closes on scrim click or Escape. Keyboard focus is

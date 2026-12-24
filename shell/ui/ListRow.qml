@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // 48 px row with optional leading icon, title/subtitle and trailing content.
 // State changes use a wash, a 2 px marker and weight, never color alone.

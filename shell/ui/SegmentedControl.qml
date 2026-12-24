@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // Compact radio group. Arrow keys move and select the next/previous option.
 Item {

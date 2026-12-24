@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="360" viewBox="0 0 1600 360" fill="none">
+  <title>Aether palette — Midnight and Frost</title>
+  <desc>The Midnight theme palette: five charcoal surfaces, warm off-white text, Frost blue accent, and Signal red.</desc>
+
+  <defs>
+    <clipPath id="outerClip"><rect width="1600" height="360" rx="28"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C1017"/>
+      <stop offset="0.55" stop-color="#0A0C10"/>
+      <stop offset="1" stop-color="#08090C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(120 0) rotate(25) scale(620 380)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#20364E" stop-opacity="0.44"/>
+      <stop offset="1" stop-color="#0A0C10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientTransform="translate(1490 360) rotate(-30) scale(460 320)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B2117" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0A0C10" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#F2EFE9" fill-opacity="0.12"/>
+    </pattern>
+    <linearGradient id="dotsFade" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.25"/>
+      <stop offset="0.55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.5"/>
+    </linearGradient>
+    <mask id="dotsMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="360">
+      <rect width="1600" height="360" fill="url(#dotsFade)"/>
+    </mask>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <rect width="1600" height="360" fill="url(#bg)"/>
+    <rect width="1600" height="360" fill="url(#glow)"/>
+    <rect width="1600" height="360" fill="url(#glowRight)"/>
+    <rect width="1600" height="360" fill="url(#dots)" mask="url(#dotsMask)" opacity="0.55"/>
+
+    <!-- Left: note -->
+    <text x="80" y="86" fill="#8E959F" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14.5" letter-spacing="2.2">PALETTE  /  MIDNIGHT + FROST</text>
+    <text x="80" y="144" fill="#F2EFE9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="500" letter-spacing="-0.6">Warm text on cool charcoal.</text>
+    <rect x="80" y="168" width="46" height="3" rx="1.5" fill="#A8CEFF"/>
+    <text x="80" y="212" fill="#A7B0BC" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20.5">Five fixed charcoal steps keep Aether recognizable.</text>
+    <text x="80" y="244" fill="#A7B0BC" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20.5">Frost marks action. Red stays an event.</text>
+    <text x="80" y="276" fill="#A7B0BC" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20.5">Wallpaper color changes only the accent.</text>
+    <text x="80" y="328" fill="#606771" font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" letter-spacing="1.6">INTER  /  JETBRAINS MONO  /  DOTO</text>
+
+    <!-- Right: swatches -->
+    <g font-family="'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">
+      <!-- Row 1: surfaces -->
+      <g>
+        <rect x="648" y="46" width="156" height="96" rx="16" fill="#08090B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+        <text x="650" y="162" fill="#8E959F" font-size="15" letter-spacing="0.8">CANVAS</text>
+        <text x="650" y="184" fill="#C2C6CC" font-size="17">#08090B</text>
+
+        <rect x="827" y="46" width="156" height="96" rx="16" fill="#101318" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2"/>
+        <text x="829" y="162" fill="#8E959F" font-size="15" letter-spacing="0.8">LOW</text>
+        <text x="829" y="184" fill="#C2C6CC" font-size="17">#101318</text>
+
+        <rect x="1006" y="46" width="156" height="96" rx="16" fill="#15191F" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2"/>
+        <text x="1008" y="162" fill="#8E959F" font-size="15" letter-spacing="0.8">BASE</text>
+        <text x="1008" y="184" fill="#C2C6CC" font-size="17">#15191F</text>
+
+        <rect x="1185" y="46" width="156" height="96" rx="16" fill="#1C2129" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2"/>
+        <text x="1187" y="162" fill="#8E959F" font-size="15" letter-spacing="0.8">HIGH</text>
+        <text x="1187" y="184" fill="#C2C6CC" font-size="17">#1C2129</text>
+
+        <rect x="1364" y="46" width="156" height="96" rx="16" fill="#252B35" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2"/>
+        <text x="1366" y="162" fill="#8E959F" font-size="15" letter-spacing="0.8">HIGHEST</text>
+        <text x="1366" y="184" fill="#C2C6CC" font-size="17">#252B35</text>
+      </g>
+
+      <!-- Row 2: ink and accents -->
+      <g>
+        <rect x="648" y="198" width="156" height="96" rx="16" fill="#F2EFE9" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+        <text x="650" y="314" fill="#8E959F" font-size="15" letter-spacing="0.8">PRIMARY</text>
+        <text x="650" y="336" fill="#C2C6CC" font-size="17">#F2EFE9</text>
+
+        <rect x="827" y="198" width="156" height="96" rx="16" fill="#C2C6CC" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+        <text x="829" y="314" fill="#8E959F" font-size="15" letter-spacing="0.8">SECONDARY</text>
+        <text x="829" y="336" fill="#C2C6CC" font-size="17">#C2C6CC</text>
+
+        <rect x="1006" y="198" width="156" height="96" rx="16" fill="#8E959F" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+        <text x="1008" y="314" fill="#8E959F" font-size="15" letter-spacing="0.8">MUTED</text>
+        <text x="1008" y="336" fill="#C2C6CC" font-size="17">#8E959F</text>
+
+        <rect x="1185" y="198" width="156" height="96" rx="16" fill="#A8CEFF" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+        <text x="1187" y="314" fill="#8E959F" font-size="15" letter-spacing="0.8">FROST</text>
+        <text x="1187" y="336" fill="#C2C6CC" font-size="17">#A8CEFF</text>
+
+        <rect x="1364" y="198" width="156" height="96" rx="16" fill="#FF5C5C" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+        <text x="1366" y="314" fill="#8E959F" font-size="15" letter-spacing="0.8">SIGNAL</text>
+        <text x="1366" y="336" fill="#C2C6CC" font-size="17">#FF5C5C</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1598.5" height="358.5" rx="27.25" stroke="#F2EFE9" stroke-opacity="0.1" stroke-width="1.5"/>
+</svg>

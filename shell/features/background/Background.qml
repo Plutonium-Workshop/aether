@@ -1,8 +1,8 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.core
-import qs.services
+import "../../core"
+import "../../services"
 
 // One full-screen background layer surface per output. The in-shell wallpaper
 // lives here; Hyprland does not draw a separate background.

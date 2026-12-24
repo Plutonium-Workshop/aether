@@ -2,8 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
-import qs.core
-import qs.lockscreen
+import "core"
+import "lockscreen"
 
 // Dedicated resident locker entry. Run with:
 //   qs --no-duplicate -p ~/.config/quickshell/aether/lock.qml

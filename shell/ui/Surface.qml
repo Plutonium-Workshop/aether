@@ -1,5 +1,5 @@
 import QtQuick
-import qs.core
+import "../core"
 
 // Rounded tonal surface. Children anchor inside the padded content area.
 // A 1 px hairline and tonal step separate depth; no heavy shadows.

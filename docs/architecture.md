@@ -143,7 +143,7 @@ User data is kept outside the installed config root so updates never overwrite i
 | `aether` command | `/usr/local/bin/aether` | Installer with `sudo`; existing copy is backed up |
 | PAM policy | `/etc/pam.d/aether-lock` | Installer, with confirmation or `--yes`, and backup |
 
-Both entries live at the config root. `shell.qml` runs as the named config `aether` (`qs -c aether`). `lock.qml` runs as an alternate entry file in the same root: `qs --no-duplicate -p ~/.config/quickshell/aether/lock.qml`. Because the entry file's containing directory is the shell root, both entries can use the same `core`, `ui`, and asset files. Use root-relative QML imports (`qs.core...`) and resolve runtime assets through `Quickshell.shellPath(...)` or `Qt.resolvedUrl`; never use `../` to leave the config root.
+Both entries live at the config root. `shell.qml` runs as the named config `aether` (`qs -c aether`). `lock.qml` runs as an alternate entry file in the same root: `qs --no-duplicate -p ~/.config/quickshell/aether/lock.qml`. Because the entry file's containing directory is the shell root, both entries can use the same `core`, `ui`, and asset files. Use relative directory imports inside the config root (`import "core"`, `import "../core"`, `import "../../services"`) and resolve runtime assets through `Quickshell.shellPath(...)` or `Qt.resolvedUrl`. Do not use Quickshell `qs.*` root-relative imports: Quickshell 0.3.2 resolves their singletons to type objects instead of instances under Qt 6.12, which leaves Aether windows without their theme or config values. Never use `../` to leave the config root.
 
 The helper and units must use canonical absolute paths. Calling the locker with a symlinked path can produce a different config path ID than the running instance, so IPC selection fails.
 
@@ -373,7 +373,7 @@ Optional components are never allowed to prevent the shell root from loading. Us
 
 Before Phase 3/5 code is considered usable on Linux, confirm these against the installed 0.3.2/Qt 6.12 modules and real hardware:
 
-1. Root-level `lock` IPC handler registers and answers on `lock.qml` while idle and while locked; `qs ipc --any-display -p ... call lock request` works with `WAYLAND_DISPLAY` set and unset; the helper accepts only exit 0 plus exact `true` and rejects IPC errors printed with exit 0. Issue #887 must not reproduce with root placement. The config shares `qs.*` modules and assets with `shell.qml`.
+1. Root-level `lock` IPC handler registers and answers on `lock.qml` while idle and while locked; `qs ipc --any-display -p ... call lock request` works with `WAYLAND_DISPLAY` set and unset; the helper accepts only exit 0 plus exact `true` and rejects IPC errors printed with exit 0. Issue #887 must not reproduce with root placement. The locker config shares the `core` modules and assets with `shell.qml`.
 2. PAM: prompt sequence with password and, separately, fingerprint fallback; cancellation; failure; success; `error()` followed by `completed(Error)`; `MaxTries`; missing PAM config; `pam_faillock` lockout message preservation; fresh prompt after `Failed`.
 3. `WlSessionLock`: all outputs covered with the full layout, one shared state, keyboard focus and input working on each output, hotplug during lock, output removal, suspend/resume and VT switch, and fail-closed behavior if the locker exits.
 4. `GlobalShortcut` registration with Hyprland 0.57 Lua binds; single-instance collision behavior.

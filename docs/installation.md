@@ -141,7 +141,7 @@ systemctl --user status aether-lock.service aether-shell.service --no-pager
 pgrep -a hypridle
 ```
 
-For a direct (non-UWSM) Hyprland start, `startup.lua` starts both Aether units from `hyprland.start`; the systemd user manager must have `WAYLAND_DISPLAY` imported (for example `systemctl --user import-environment WAYLAND_DISPLAY`) or the units' `ConditionEnvironment=WAYLAND_DISPLAY` skips them. `aether` inside Hyprland imports it for you. hypridle is started when it is installed. hyprpolkitagent is started when it is installed and the systemd user manager is reachable.
+For a direct (non-UWSM) Hyprland start, `startup.lua` starts both Aether units from `hyprland.start`. If the systemd user manager has no `WAYLAND_DISPLAY`, `startup.lua` imports `WAYLAND_DISPLAY`, `HYPRLAND_INSTANCE_SIGNATURE`, and `XDG_CURRENT_DESKTOP` before starting them, so the units' `ConditionEnvironment=WAYLAND_DISPLAY` is met. `aether` inside Hyprland imports these variables too. hypridle is started when it is installed. hyprpolkitagent is started when it is installed and the systemd user manager is reachable.
 
 Test the lock request:
 

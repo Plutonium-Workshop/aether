@@ -55,6 +55,9 @@ if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -n "${WAYLAND_DISPLAY:-}" ]; t
         exit 0
     fi
     systemctl --user start aether-shell.service || fail "Could not start aether-shell.service. Run: systemctl --user status aether-shell.service"
+    if ! systemctl --user is-active --quiet aether-shell.service; then
+        fail "aether-shell.service is not active after start. Check: systemctl --user status aether-shell.service --no-pager -l && journalctl --user -u aether-shell.service -b --no-pager -n 80"
+    fi
     printf 'Aether started.\n'
     exit 0
 fi

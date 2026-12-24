@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.core
+import "../core"
 import "../core/lib/Search.js" as SearchLib
 
 // Installed desktop applications via DesktopEntries. Recents are persisted in
