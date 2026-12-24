@@ -1,0 +1,21 @@
+# Quickshell / Qt
+.qmlls.ini
+*.qmlc
+*.jsc
+*.tmp
+*.bak
+.qt/
+
+# Local preview staging and captures
+tools/preview/stage/
+tools/preview/captures/
+
+# Editors and OS
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node tooling (tests use built-in Node modules only)
+node_modules/

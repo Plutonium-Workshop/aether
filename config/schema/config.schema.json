@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Plutonium-Workshop/aether/config.schema.json",
+  "title": "Aether configuration",
+  "description": "Schema for ~/.config/aether/config.json. Unknown properties are preserved by the loader. Defaults live in config/defaults/config.json.",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "theme": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "accentMode": { "enum": ["frost", "signal", "dynamic"] },
+        "wallpaper": { "type": "string" },
+        "wallpaperFit": { "enum": ["fill", "fit", "center"] },
+        "surfaceOpacity": { "type": "number", "minimum": 0.85, "maximum": 1.0 },
+        "reducedMotion": { "type": "boolean" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "uiFamily": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "monoFamily": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "displayFamily": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "scale": { "type": "number", "minimum": 0.85, "maximum": 1.25 }
+      }
+    },
+    "animations": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" }
+      }
+    },
+    "desktop": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "barModules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["workspaces", "clock", "status"] }
+        },
+        "showSeconds": { "type": "boolean" },
+        "launcherRecentCount": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "launcherFavorites": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "use24Hour": { "type": "boolean" },
+        "showSeconds": { "type": "boolean" },
+        "dateFormat": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "clockScale": { "type": "number", "minimum": 0.85, "maximum": 1.15 },
+        "wallpaperSource": { "enum": ["theme", "custom"] },
+        "wallpaper": { "type": "string" },
+        "dim": { "type": "number", "minimum": 0.0, "maximum": 0.3 },
+        "optionalInfo": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "battery": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "notificationPreviews": { "type": "boolean" },
+        "doNotDisturb": { "type": "boolean" },
+        "clipboardEnabled": { "type": "boolean" },
+        "clipboardLimit": { "type": "integer", "minimum": 5, "maximum": 500 },
+        "clipboardClearOnLogout": { "type": "boolean" },
+        "nightLightTemperature": { "type": "integer", "minimum": 2500, "maximum": 6500 }
+      }
+    }
+  }
+}

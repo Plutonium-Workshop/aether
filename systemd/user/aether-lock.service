@@ -1,0 +1,17 @@
+[Unit]
+Description=Aether lock screen (resident Quickshell locker)
+Documentation=file://%h/.config/quickshell/aether/lock.qml
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=simple
+Environment=QS_DISABLE_FILE_WATCHER=1
+ExecStart=/usr/bin/qs --no-duplicate -p %h/.config/quickshell/aether/lock.qml
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical-session.target

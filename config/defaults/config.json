@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "appearance": {
+    "theme": "midnight",
+    "accentMode": "frost",
+    "wallpaper": "assets/wallpaper/aether-default.png",
+    "wallpaperFit": "fill",
+    "surfaceOpacity": 1.0,
+    "reducedMotion": false
+  },
+  "typography": {
+    "uiFamily": "Inter",
+    "monoFamily": "JetBrains Mono",
+    "displayFamily": "Doto",
+    "scale": 1.0
+  },
+  "animations": {
+    "enabled": true
+  },
+  "desktop": {
+    "barModules": [
+      "workspaces",
+      "clock",
+      "status"
+    ],
+    "showSeconds": false,
+    "launcherRecentCount": 8,
+    "launcherFavorites": []
+  },
+  "lock": {
+    "use24Hour": true,
+    "showSeconds": true,
+    "dateFormat": "dddd, d MMMM",
+    "clockScale": 1.0,
+    "wallpaperSource": "theme",
+    "wallpaper": "",
+    "dim": 0.0,
+    "optionalInfo": {
+      "battery": false
+    }
+  },
+  "system": {
+    "notificationPreviews": true,
+    "doNotDisturb": false,
+    "clipboardEnabled": true,
+    "clipboardLimit": 50,
+    "clipboardClearOnLogout": true,
+    "nightLightTemperature": 4000
+  }
+}

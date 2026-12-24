@@ -1,0 +1,54 @@
+#!/bin/sh
+# Aether lock request helper.
+#
+# Contract:
+#   - Invoke only the root-level `lock` IPC target of the canonical locker entry.
+#   - Accept ONLY exit code 0 with stdout exactly "true" (a trailing newline is ignored).
+#   - Quickshell IPC may exit 0 while printing an error; such output is a failure.
+#   - Never evaluate IPC output, never log or transmit credentials.
+#   - On failure: concise stderr, nonzero exit, and a best-effort notify-send warning.
+
+set -u
+
+fail() {
+    code="$1"
+    message="$2"
+    printf 'aether-lock-request: %s\n' "$message" >&2
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a Aether -u critical "Aether" "The screen was not locked. $message" >/dev/null 2>&1 || true
+    fi
+    exit "$code"
+}
+
+home_dir="${HOME:-}"
+[ -n "$home_dir" ] || fail 2 "HOME is not set."
+
+lock_entry="$home_dir/.config/quickshell/aether/lock.qml"
+[ -f "$lock_entry" ] || fail 3 "The installed locker entry was not found at $lock_entry."
+
+command -v qs >/dev/null 2>&1 || fail 4 "The qs (Quickshell) command was not found in PATH."
+
+# Capture stdout and status separately. Stderr is discarded so noisy IPC errors
+# do not hide the concise failure message below.
+output="$(qs ipc --any-display -p "$lock_entry" call lock request 2>/dev/null)"
+status=$?
+
+# Strip only trailing newline characters; keep all other whitespace so the
+# comparison stays exact.
+newline='
+'
+while [ "${output%$newline}" != "$output" ]; do
+    output=${output%$newline}
+done
+
+if [ "$status" -eq 0 ] && [ "$output" = "true" ]; then
+    exit 0
+fi
+
+if [ "$status" -ne 0 ]; then
+    fail 5 "The Aether locker did not accept the lock request (qs exit code $status). Is aether-lock.service running?"
+fi
+
+# Never echo the raw IPC output: it might contain arbitrary text. Exit 0 with
+# anything other than exact "true" is an error per the IPC contract.
+fail 6 "The Aether locker returned an unexpected IPC response. Is aether-lock.service running the installed lock.qml?"

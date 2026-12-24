@@ -1,0 +1,12 @@
+{
+  "name": "Signal",
+  "description": "Optional accent preset. Changes accent roles only; surfaces and semantic status colors stay fixed.",
+  "accent": {
+    "primary": "#FF5C5C",
+    "on": "#2A0808",
+    "container": "#4A1F24",
+    "onContainer": "#FFDADA",
+    "secondary": "#FFC6C6",
+    "focus": "#FF5C5C"
+  }
+}

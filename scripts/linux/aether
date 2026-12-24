@@ -1,0 +1,77 @@
+#!/bin/sh
+# Aether launcher. Installed to /usr/local/bin/aether by the Aether installer.
+#
+# Inside a Hyprland session: start the Aether locker and shell user services.
+# On a local TTY outside a graphical session: start a UWSM-managed Hyprland
+# session and let graphical-session.target start the enabled Aether services.
+#
+# The command never unlocks the session, never starts a nested session over
+# another desktop, never runs as root, and never starts a remote SSH session.
+
+set -u
+
+fail() {
+    printf 'aether: %s\n' "$1" >&2
+    exit 1
+}
+
+usage() {
+    printf 'Usage: aether\n\n'
+    printf 'Start Aether.\n'
+    printf '  From a local TTY: start a UWSM-managed Hyprland session.\n'
+    printf '  Inside Hyprland:  start the Aether locker and shell user services.\n'
+}
+
+case "${1:-}" in
+    "") ;;
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    *)
+        fail "Unknown argument: $1 (try 'aether --help')."
+        ;;
+esac
+
+[ "$(id -u)" -ne 0 ] || fail "Do not run Aether as root. Run it as your desktop user."
+[ -n "${HOME:-}" ] || fail "HOME is not set."
+
+entry="$HOME/.config/quickshell/aether/shell.qml"
+[ -f "$entry" ] || fail "Aether is not installed for $HOME. Run the Aether installer first."
+command -v qs >/dev/null 2>&1 || fail "Quickshell (qs) is not installed. Install the 'quickshell' package."
+
+# Inside Hyprland: start the installed user services for this session.
+if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    command -v systemctl >/dev/null 2>&1 || fail "systemctl is required to start the Aether services."
+    systemctl --user show-environment >/dev/null 2>&1 || fail "The systemd user manager is not reachable. Log in normally and try again."
+
+    # A direct Hyprland start may not have exported the Wayland environment to
+    # the user manager. The units check WAYLAND_DISPLAY, so import it first.
+    systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP >/dev/null 2>&1 || true
+
+    systemctl --user start aether-lock.service || fail "Could not start aether-lock.service. Run: systemctl --user status aether-lock.service"
+    if systemctl --user is-active --quiet aether-shell.service; then
+        printf 'Aether is already running.\n'
+        exit 0
+    fi
+    systemctl --user start aether-shell.service || fail "Could not start aether-shell.service. Run: systemctl --user status aether-shell.service"
+    printf 'Aether started.\n'
+    exit 0
+fi
+
+# Outside Hyprland: only a local text console may start the session.
+if [ -n "${WAYLAND_DISPLAY:-}" ] || [ -n "${DISPLAY:-}" ] || [ "${XDG_SESSION_TYPE:-}" = "wayland" ] || [ "${XDG_SESSION_TYPE:-}" = "x11" ]; then
+    fail "You are already in another graphical session. Log out, then run 'aether' from a local TTY (Ctrl+Alt+F2)."
+fi
+if [ -n "${SSH_CONNECTION:-}" ] || [ -n "${SSH_TTY:-}" ]; then
+    fail "Run 'aether' from a local TTY, not an SSH session."
+fi
+
+command -v uwsm >/dev/null 2>&1 || fail "UWSM is not installed. Install the 'uwsm' package."
+[ -f /usr/share/wayland-sessions/hyprland.desktop ] || fail "Hyprland's Wayland session entry is missing. Install the 'hyprland' package."
+if uwsm check is-active >/dev/null 2>&1; then
+    fail "A UWSM session is already active. Run 'aether' inside that session, or stop it first with 'uwsm stop'."
+fi
+
+printf 'Starting Aether (Hyprland, managed by UWSM)...\n'
+exec uwsm start -e -D Hyprland hyprland.desktop

@@ -1,0 +1,39 @@
+{
+  "name": "Midnight",
+  "description": "Default Aether theme. Fixed charcoal surfaces with the Frost accent. Tokens mirror docs/design-system.md and shell/core/Theme.qml.",
+  "surfaces": {
+    "canvas": "#08090B",
+    "low": "#101318",
+    "base": "#15191F",
+    "high": "#1C2129",
+    "highest": "#252B35"
+  },
+  "text": {
+    "primary": "#F2EFE9",
+    "secondary": "#C2C6CC",
+    "muted": "#8E959F",
+    "disabled": "#606771"
+  },
+  "status": {
+    "error": "#FF7A7A",
+    "errorContainer": "#4A1F24",
+    "onErrorContainer": "#FFDADA",
+    "warning": "#F2C36B",
+    "success": "#7FD6A4",
+    "signal": "#FF5C5C"
+  },
+  "outline": {
+    "subtle": "#262C35",
+    "strong": "#6B7686",
+    "focus": "#B8D8FF"
+  },
+  "lock": {
+    "primary": "#F5F2EC",
+    "secondary": "#D2D5DA",
+    "error": "#FFB4B4",
+    "baseScrimTop": 0.30,
+    "baseScrimMiddle": 0.26,
+    "baseScrimBottom": 0.56,
+    "plateau": 0.62
+  }
+}
